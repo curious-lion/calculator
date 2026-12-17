@@ -38,6 +38,10 @@ equalsButton.addEventListener("click", evaluate);
 const clearButton = document.querySelector("#clear");
 clearButton.addEventListener("click", clear);
 
+const backspaceButton = document.querySelector("#backspace");
+console.log(backspaceButton)
+backspaceButton.addEventListener("click", backspace)
+
 
 function handleNumberButton(event) {
     const numberInput = event.target.value;
@@ -80,7 +84,7 @@ function handleOperationButton(event) {
     if(operator === null || numB === null) {
         operator = event.target.value;
     } else {
-        numA = operate(operator, numA, numB);
+        numA = operate(operator, numA, numB).toString();
         operator = event.target.value;
         numB = null;
     }
@@ -94,7 +98,7 @@ function evaluate() {
         return;
     }
 
-    numA = operate(operator, numA, numB);
+    numA = operate(operator, numA, numB).toString();
     operator = null;
     numB = null;
     shouldResetCurrentOperationScreen = true;
@@ -116,6 +120,20 @@ function operate(operator, numA, numB) {
         case "/":
             return divide(numA, numB);
     }
+}
+
+
+function backspace() {
+    if(operator === null) {
+        numA = (numA.length === 1) ? "0" : numA.slice(0, -1);
+    } else {
+        if(numB === null) {
+            return;
+        }
+        numB = numB.slice(0, -1);
+    }
+
+    updateDisplay();
 }
 
 
