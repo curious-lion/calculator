@@ -1,5 +1,77 @@
+:root {
+    --primary-text-color: #2C2A29;
+    --secondary-text-color: #FFFFFF;
+    --background-color: #EAE6DF;
+    --number-color: #F7F5F0;
+    --operator-color: #8A9A86;
+    --accent-color: #C86D51;
+    --other-color: #D8D2C5;
+}
+
 * {
+    box-sizing: border-box;
     padding: 0;
     border: 0;
     margin: 0;
+    color: #FFFFFF;
+    font-family: Tahoma, sans-serif;
+    font-size: 24px;
 }
+
+#calculator {
+    width: 400px;
+    height: 450px;
+    background-color: var(--background-color);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+#previous-operation,
+#current-operation {
+    height: 50%;
+    padding: 8px;
+}
+
+#display {
+    flex: 1 1 auto;
+    margin-bottom: 12px;
+}
+
+#buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    align-self: flex-end;
+}
+
+button {
+    flex: 1 1 20%;
+    padding: 12px 16px;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+}
+
+.number {
+    background-color: var(--number-color);
+    color: var(--primary-text-color);
+}
+
+.operator {
+    background-color: var(--operator-color);
+    color: var(--secondary-text-color);
+}
+
+.equal {
+    background-color: var(--accent-color);
+    color: var(--secondary-text-color);
+}
+
+.clear {
+    background-color: var(--other-color);
+    color: var(--primary-text-color);
+}
+
+
+
