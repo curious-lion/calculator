@@ -33,9 +33,9 @@ for(button of operationButtons) {
 }
 
 const equalsButton = document.querySelector(".equal");
-equalsButton.addEventListener("click", event => handleEqualsButton(event));
+equalsButton.addEventListener("click", evaluate);
 
-const clearButton = document.querySelector(".clear");
+const clearButton = document.querySelector("#clear");
 clearButton.addEventListener("click", clear);
 
 
@@ -52,8 +52,6 @@ function handleNumberButton(event) {
         numB = concatNumber(numB, numberInput);
     }
 
-    console.log(numA)
-
     updateDisplay();
 }
 function handleOperationButton(event) {
@@ -69,7 +67,7 @@ function handleOperationButton(event) {
     updateDisplay();
 }
 
-function handleEqualsButton(event) {
+function evaluate() {
     if (operator === null || numB === null) {
         return;
     }
@@ -133,6 +131,5 @@ function clearDisplay() {
 
 function resetCurrentOperationDisplay() {
     clear();
-    console.log(numA);
     shouldResetCurrentOperationScreen = false;
 }
