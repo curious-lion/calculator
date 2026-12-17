@@ -14,7 +14,7 @@ function divide(a, b) {
     return a / b;
 }
 
-let numA = 0;
+let numA = "0";
 let numB = null;
 let operator = null;
 let shouldResetCurrentOperationScreen = false;
@@ -42,7 +42,7 @@ clearButton.addEventListener("click", clear);
 function handleNumberButton(event) {
     const numberInput = event.target.value;
 
-    if(shouldResetCurrentOperationScreen) {
+    if(shouldResetCurrentOperationScreen && operator === null) {
         resetCurrentOperationDisplay();
     }
 
@@ -54,6 +54,28 @@ function handleNumberButton(event) {
 
     updateDisplay();
 }
+
+function concatNumber(initial, toConcat) {
+
+    console.log(typeof initial)
+
+    if(initial === "0" || initial === null) {
+        if(toConcat === ".") {
+            console.log("true")
+            return "0.";
+        } else {
+            return toConcat;
+        }
+    } else {
+        if(initial.includes(".") && toConcat === ".") {
+            return initial;
+        } else {
+            return `${initial}${toConcat}`;
+        }
+
+    }
+}
+
 function handleOperationButton(event) {
     if(operator === null || numB === null) {
         operator = event.target.value;
@@ -71,6 +93,7 @@ function evaluate() {
     if (operator === null || numB === null) {
         return;
     }
+
     numA = operate(operator, numA, numB);
     operator = null;
     numB = null;
@@ -95,17 +118,13 @@ function operate(operator, numA, numB) {
     }
 }
 
-function concatNumber(initial, toConcat) {
 
-    if(initial === 0 || initial === null) {
-        return Number(toConcat);
-    } else {
-        return Number(`${initial}${toConcat}`);
-    }
-}
+
 
 function updateDisplay() {
-    if(numB === null) {
+    if(operator === null) {
+        currentOperationDisplay.textContent = numA;
+    } else if(numB === null) {
         currentOperationDisplay.textContent = numA + operator;
     } else {
         currentOperationDisplay.textContent = numA + operator + numB;
@@ -113,13 +132,15 @@ function updateDisplay() {
     
 }
 
+
+
 function clear() {
     clearVariables();
     clearDisplay();
 }
 
 function clearVariables() {
-    numA = 0;
+    numA = "0";
     operator = null;
     numB = null;
 }
